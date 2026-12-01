@@ -168,7 +168,29 @@ def parfum_etiketi(baslik: str, kural: dict) -> str | None:
 
 
 _TIRNAK = str.maketrans("’‘`´", "''''")
+_AKSAN_CASE = str.maketrans("âàáäéèêëîíìïôóòûúùñÂÀÁÄÉÈÊËÎÍÌÏÔÓÒÛÚÙÑ’‘`´",
+                            "aaaaeeeeiiiiooouuunAAAAEEEEIIIIOOOUUUN''''")
+_HARF_GRUP = {"i": "iIİ", "ı": "ıI", "ğ": "ğĞ", "ü": "üÜ", "ş": "şŞ", "ö": "öÖ", "ç": "çÇ"}
 _TEK_OLCU_RE = re.compile(r"^(?:w|l|bel|boy|waist|length)?\s*\d{2}\s*(?:w|l)?$")
+
+
+def _saat_marka_baslikta(baslik: str, k: str) -> bool:
+    """Saat markasını kelime sınırıyla eşleştirir; Amazon arama başlıklarındaki
+    bitişik marka+model yazımlarını ('SeikoSNKL50K1', 'OrientJapon') de tanır."""
+    if _kelime_var(_sade(baslik), k):
+        return True
+    b = (baslik or "").translate(_AKSAN_CASE)
+    ks = _sade(k)
+    k_pat = "".join(
+        f"[{_HARF_GRUP[c]}]" if c in _HARF_GRUP else (
+            f"[{c.lower()}{c.upper()}]" if c.isalpha() else (
+                r"[^a-zA-Z0-9çğıöşüÇĞİÖŞÜ]+" if c == " " else re.escape(c)
+            )
+        )
+        for c in ks
+    )
+    pat = rf"(?<![a-zA-ZçğıöşüÇĞİÖŞÜ]){k_pat}(?=[A-ZÇĞİÖŞÜ0-9]|[^a-zA-ZçğıöşüÇĞİÖŞÜ]|$)"
+    return re.search(pat, b) is not None
 
 
 def baslik_uygun(baslik: str, takip: dict) -> bool:
@@ -176,9 +198,8 @@ def baslik_uygun(baslik: str, takip: dict) -> bool:
         return parfum_etiketi(baslik, takip["parfum"]) is not None
     t = norm(baslik).translate(_TIRNAK)
     if takip.get("saat"):
-        sade = _sade(baslik)
         for grup in takip.get("baslikta_gerekli", []):
-            if not any(_kelime_var(sade, k) for k in grup):
+            if not any(_saat_marka_baslikta(baslik, k) for k in grup):
                 return False
     else:
         for grup in takip.get("baslikta_gerekli", []):
@@ -245,7 +266,7 @@ def parent_asin_bul(sayfa_html: str) -> str | None:
 ARAMA_JS = r"""
 () => [...document.querySelectorAll('div[data-component-type="s-search-result"][data-asin]')]
   .map(el => {
-    const t = s => { const e = el.querySelector(s); return e ? e.textContent.replace(/\s+/g,' ').trim() : ''; };
+    const t = s => { const e = el.querySelector(s); return e ? (e.innerText || e.textContent || '').replace(/\s+/g,' ').trim() : ''; };
     return {
       asin: el.getAttribute('data-asin'),
       baslik: t('[data-cy="title-recipe"]') || t('h2'),
