@@ -9,7 +9,7 @@ Ortam değişkenleri:
                  normal: kontrol, arama ve keşif dönüşümlü
                  sayfa: Amazon'a bağlanmadan yalnızca web sayfasını üretir
   SAYFA_BUTCESI  bu çalışmada açılacak en fazla sayfa
-  GRUP           hepsi | saat | parfum | pantolon | gomlek
+  GRUP           hepsi | saat | parfum | pantolon
   GORUNUR        (yalnızca Mac) 0 ise tarayıcı penceresi açılmaz
 
 Görevler:
@@ -238,17 +238,44 @@ SAAT_JS = r"""() => {
   };
 }"""
 
-OTOMATIK = ("otomatik", "automatic", "automatik", "automatisch", "self winding", "kendinden kurmalı",
-            "kendi kendini kuran", "powermatic")
+OTOMATIK = ("otomatik", "automatic", "automatik", "automatisch", "automatique", "self winding",
+            "kendinden kurmalı", "kendi kendini kuran", "powermatic")
 HAREKET_ALAN = ("hareket", "movement", "mekanizma", "güç kaynağı", "guc kaynagi", "power source", "kalibre", "caliber", "calibre")
 CAM_ALAN = ("cam", "pencere", "crystal", "window", "kristal", "lens")
-PILLI = ("kuvars", "quartz", "eco drive", "ecodrive", "solar", "güneş enerjili", "kinetic")
-SAFIR = ("safir", "sapphire")
-KAPLAMA_DESEN = r"(safir|sapphire)\s*(kaplama|kaplamalı|coated|coating)|(kaplama|kaplamalı|coated)\s*(safir|sapphire)"
-# "safir cam", "safir kristal", "safir çizilmez cam", "sapphire crystal", "cam: safir" (araya en fazla 2 kelime)
-SAFIR_DESEN = (r"(safir|sapphire)(\s+\S+){0,2}\s+(cam\w*|kristal\w*|crystal|glass)"
-               r"|(cam\w*|kristal\w*|crystal|glass)(\s+\S+){0,2}\s+(safir|sapphire)")
-BASKA_CAM = ("hardlex", "mineral", "akrilik", "acrylic", "pleksi")
+PILLI = ("kuvars", "quartz", "eco drive", "ecodrive", "solar", "tough solar", "güneş enerjili",
+         "kinetic", "pilli", "dijital", "digital")
+SAFIR = ("safir", "sapphire", "saphir", "saphirglas")
+KAPLAMA_DESEN = (
+    r"(safir|sapphire|saphir)\s*(kaplama|kaplamalı|katman|katmanlı|coated|coating|beschicht\w*)"
+    r"|(kaplama|kaplamalı|katman|katmanlı|coated|coating|beschicht\w*)\s*(safir|sapphire|saphir)"
+)
+# "safir cam", "safir kristal", "safir çizilmez cam", "sapphire crystal", "saphirglas", "verre saphir"
+SAFIR_DESEN = (
+    r"\bsaphirglas\b"
+    r"|(safir|sapphire|saphir)(\s+\S+){0,2}\s+(cam\w*|kristal\w*|crystal|glass|glas|verre)"
+    r"|(cam\w*|kristal\w*|crystal|glass|glas|verre)(\s+\S+){0,2}\s+(safir|sapphire|saphir)"
+)
+BASKA_CAM = ("hardlex", "mineral", "mineralglas", "akrilik", "acrylic", "pleksi",
+             "plexiglas", "plexiglass", "hesalit", "hesalite")
+SAAT_MARKA_ESDEGER = {
+    "Nomos Glashütte": ("Nomos Glashütte", "Nomos Glashutte", "Nomos Glashuette", "Nomos"),
+    "Sea-Gull": ("Sea-Gull", "Sea Gull", "Seagull"),
+    "TAG Heuer": ("TAG Heuer", "TagHeuer"),
+    "Frederique Constant": ("Frederique Constant", "Frédérique Constant"),
+}
+
+
+def _saat_marka_bul(marka_kaynak: str, markalar: list[str]) -> str:
+    adaylar = []
+    for m in markalar:
+        for es in SAAT_MARKA_ESDEGER.get(m, (m,)):
+            adaylar.append((es, m))
+    # Uzun adlar önce (örn. "Grand Seiko" -> "Seiko"dan önce eşleşsin)
+    adaylar.sort(key=lambda x: len(x[0]), reverse=True)
+    for es, kanonik in adaylar:
+        if T._kelime_var(marka_kaynak, es):
+            return kanonik
+    return ""
 
 
 def _alan(d, *anahtar) -> str:
@@ -271,7 +298,7 @@ def saat_dogrula(b: dict, d: dict, k: dict):
         return False, "başlıkta saat yok", ""
     # marka: önce teknik tablodaki Marka alanı, yoksa marka satırı
     marka_kaynak = S(_alan(d, "marka", "brand") or b.get("marka", ""))
-    marka = next((m for m in k["markalar"] if T._kelime_var(marka_kaynak, m)), "")
+    marka = _saat_marka_bul(marka_kaynak, k["markalar"])
     if not marka:
         return False, f"marka uygun değil ({marka_kaynak[:30] or 'okunamadı'})", ""
     # mekanizma
@@ -291,8 +318,8 @@ def saat_dogrula(b: dict, d: dict, k: dict):
         metin = S(b["baslik"] + " " + " ".join(d["maddeler"]) + " " + d.get("aciklama", ""))
         if not re.search(SAFIR_DESEN, metin):
             return False, "safir cam yazmıyor", marka
-        if re.search(KAPLAMA_DESEN, metin) or _var(metin, ("hardlex",)) or re.search(
-                r"mineral\s*(cam|kristal|crystal|glass)", metin):
+        if re.search(KAPLAMA_DESEN, metin) or _var(metin, ("hardlex", "mineralglas", "plexiglas", "plexiglass", "hesalit", "hesalite")) or re.search(
+                r"mineral\s*(cam|kristal|crystal|glass|glas)", metin):
             return False, "cam bilgisi çelişkili", marka
     return True, "", marka
 
@@ -354,18 +381,29 @@ def gorev_kontrol(tr, con, cfg, a, o, olaylar) -> bool:
     if b:
         dset(con, f"hata:{r['asin']}", 0)
         beden = r["beden"]
+        fiyat, stokta = b["fiyat"], b["stokta"]
         satici = None
+        if takip.get("beden"):
+            if not T.marka_uygun(b["marka"], takip) or not T.baslik_uygun(b["baslik"], takip):
+                con.execute("UPDATE urunler SET aktif=0, son_kontrol=? WHERE asin=?", (simdi_s(), r["asin"]))
+                con.commit()
+                log(f"  kontrol: {r['asin']} marka/başlık artık uymuyor, takipten çıkarıldı")
+                return True
+            beden_ok, neden = T.beden_dogrula(r["asin"], b, takip["beden"])
+            if not beden_ok:
+                fiyat, stokta = None, False
+                log(f"  kontrol: {r['asin']} beden doğrulanamadı ({neden}), stok yok sayıldı")
         if takip.get("saat"):
             etiket = satici_adi(tr.page.evaluate(SAAT_JS))
             beden = f"{(r['beden'] or '').split(',')[0]}, satıcı {etiket}"
             satici = (etiket, 1)
         T.kaydet(con, takip, a, olaylar, asin=r["asin"], parent=r["parent_asin"], baslik=b["baslik"],
-                 beden=beden, fiyat=b["fiyat"], liste=b["liste"], stokta=b["stokta"])
+                 beden=beden, fiyat=fiyat, liste=b["liste"], stokta=stokta)
         if satici:
             con.execute("UPDATE urunler SET satici=?, satici_uygun=? WHERE asin=?", (*satici, r["asin"]))
             con.commit()
-        log(f"  kontrol: {b['baslik'][:45]} [{r['beden']}] {tl(b['fiyat'])} "
-            f"{'stokta' if b['stokta'] else 'stok yok'}")
+        log(f"  kontrol: {b['baslik'][:45]} [{r['beden']}] {tl(fiyat)} "
+            f"{'stokta' if stokta else 'stok yok'}")
     else:
         hata = int(dget(con, f"hata:{r['asin']}") or 0) + 1
         dset(con, f"hata:{r['asin']}", hata)
@@ -589,14 +627,25 @@ def site_uret(con, cfg) -> None:
             continue
         rows = con.execute("SELECT * FROM urunler WHERE takip_id=? AND aktif=1 "
                            "ORDER BY stokta DESC, son_fiyat", (t["id"],)).fetchall()
-        gizli = ""
+        if t.get("saat"):
+            izinli = {T.norm(m) for m in t["saat"]["markalar"]}
+            rows = [r for r in rows if not r["beden"] or T.norm(r["beden"].split(",")[0]) in izinli]
+        else:
+            rows = [r for r in rows if T.baslik_uygun(r["baslik"] or "", t)]
+        notlar = []
+        if t.get("yalniz_stokta"):
+            tum = len(rows)
+            rows = [r for r in rows if r["stokta"] and r["son_fiyat"] is not None]
+            if tum > len(rows):
+                notlar.append(f"{tum - len(rows)} ürün stokta olmadığı için gizli (stoğa girince görünür).")
         if t.get("saat"):
             ust = float(t["saat"]["fiyat_ust"])
             tum = len(rows)
             rows = [r for r in rows if not r["stokta"] or (r["son_fiyat"] or 0) <= ust]
             if tum > len(rows):
-                gizli = (f"<p><small>{tum - len(rows)} saat şu an gizli: fiyatı {tl(ust)} üstünde. "
-                         "Fiyat düşünce yeniden görünür.</small></p>")
+                notlar.append(f"{tum - len(rows)} saat şu an gizli: fiyatı {tl(ust)} üstünde. "
+                              "Fiyat düşünce yeniden görünür.")
+        gizli = "".join(f"<p><small>{n}</small></p>" for n in notlar)
         parca.append(f"<h2>{e(t['ad'])} <small>({len(rows)})</small></h2>{gizli}")
         if not rows:
             parca.append("<p>Henüz ürün yok.</p>")
@@ -635,7 +684,7 @@ def site_uret(con, cfg) -> None:
 # ---------------------------------------------------------------- ana akış
 
 def grup_uyar(t: dict, grup: str) -> bool:
-    """Elle çalıştırmada seçilen grup: hepsi, saat, parfum, pantolon, gomlek."""
+    """Elle çalıştırmada seçilen grup: hepsi, saat, parfum, pantolon."""
     if grup in ("", "hepsi"):
         return True
     if grup in ("saat", "parfum"):
@@ -704,7 +753,21 @@ def main() -> None:
     for tid in cfg.get("veri_sil") or []:
         veri_sil(con, tid)
     for t in cfg["takipler"]:
-        if not t.get("saat"):
+        if t.get("saat"):
+            izinli = {T.norm(m) for m in t["saat"]["markalar"]}
+            satirlar = con.execute("SELECT asin, beden FROM urunler WHERE takip_id=? AND aktif=1",
+                                   (t["id"],)).fetchall()
+            dis = [s["asin"] for s in satirlar if s["beden"] and T.norm(s["beden"].split(",")[0]) not in izinli]
+            if dis:
+                con.executemany("UPDATE urunler SET aktif=0 WHERE asin=?", [(a,) for a in dis])
+                con.commit()
+                log(f"  marka listesinde artık olmayan {len(dis)} saat takipten çıkarıldı")
+            adaylar = con.execute("SELECT asin, baslik FROM adaylar WHERE takip_id=?", (t["id"],)).fetchall()
+            dis_aday = [a["asin"] for a in adaylar if not T.baslik_uygun(a["baslik"] or "", t)]
+            if dis_aday:
+                con.executemany("DELETE FROM adaylar WHERE asin=?", [(a,) for a in dis_aday])
+                con.commit()
+        else:
             T.filtreyi_uygula(con, t)
 
     olaylar: list = []

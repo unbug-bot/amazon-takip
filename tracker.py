@@ -167,24 +167,42 @@ def parfum_etiketi(baslik: str, kural: dict) -> str | None:
     return " ".join(parca)
 
 
+_TIRNAK = str.maketrans("’‘`´", "''''")
+_TEK_OLCU_RE = re.compile(r"^(?:w|l|bel|boy|waist|length)?\s*\d{2}\s*(?:w|l)?$")
+
+
 def baslik_uygun(baslik: str, takip: dict) -> bool:
     if takip.get("parfum"):
         return parfum_etiketi(baslik, takip["parfum"]) is not None
-    t = norm(baslik)
-    for grup in takip.get("baslikta_gerekli", []):
-        if not any(norm(k) in t for k in grup):
-            return False
-    return not any(norm(k) in t for k in takip.get("baslikta_olmamali", []))
+    t = norm(baslik).translate(_TIRNAK)
+    if takip.get("saat"):
+        sade = _sade(baslik)
+        for grup in takip.get("baslikta_gerekli", []):
+            if not any(_kelime_var(sade, k) for k in grup):
+                return False
+    else:
+        for grup in takip.get("baslikta_gerekli", []):
+            if not any(norm(k).translate(_TIRNAK) in t for k in grup):
+                return False
+    return not any(norm(k).translate(_TIRNAK) in t for k in takip.get("baslikta_olmamali", []))
 
 
 def marka_uygun(byline: str, takip: dict) -> bool:
     markalar = takip.get("markalar")
     if not markalar:
         return True
-    b = norm(byline)
+    b = norm(byline).translate(_TIRNAK)
     if not b:
-        return True  # sayfada marka satırı yok; arama marka filtresine güveniyoruz
-    return any(re.search(r"(?<!\w)" + re.escape(norm(m)) + r"(?!\w)", b) for m in markalar)
+        return True  # sayfada marka satırı yok; başlık/arama marka filtresine güveniyoruz
+    b_duz = b.replace("'", "")
+    for m in markalar:
+        mn = norm(m).translate(_TIRNAK)
+        if re.search(r"(?<!\w)" + re.escape(mn) + r"(?!\w)", b):
+            return True
+        m_duz = mn.replace("'", "")
+        if m_duz and re.search(r"(?<!\w)" + re.escape(m_duz) + r"(?!\w)", b_duz):
+            return True
+    return False
 
 
 def varyantlari_cikar(sayfa_html: str) -> dict[str, list[str]]:
@@ -203,12 +221,15 @@ def varyantlari_cikar(sayfa_html: str) -> dict[str, list[str]]:
 
 def varyant_uyar(degerler: list[str], kural: dict) -> bool:
     """Her boyut değeri tek tek, sonra ikili birleşimleri denenir.
-    Böylece renk adındaki sayılar ('Indigo 501') bel/boy eşleşmesini bozmaz,
+    Böylece renk adındaki sayılar ('Indigo 501', 'Mavi 34') bel/boy eşleşmesini bozmaz,
     bel ve boy ayrı boyutlarda olsa da ('34W', '34L') eşleşir."""
     if any(beden_uyar(d, kural) for d in degerler):
         return True
     for i in range(len(degerler)):
         for j in range(i + 1, len(degerler)):
+            if kural["tip"] == "bel_boy" and not (
+                    _TEK_OLCU_RE.fullmatch(norm(degerler[i])) and _TEK_OLCU_RE.fullmatch(norm(degerler[j]))):
+                continue
             if beden_uyar(degerler[i] + " " + degerler[j], kural):
                 return True
     return False
@@ -248,6 +269,23 @@ URUN_JS = r"""
   ];
   let fiyat = '';
   for (const s of fiyatSec) { const v = t(s); if (v) { fiyat = v; break; } }
+  const asinInput = q('input#ASIN') || q('input[name="ASIN"]');
+  const canon = (q('link[rel="canonical"]')?.getAttribute('href') || '').match(/\/dp\/([A-Z0-9]{10})/);
+  const secili_beden = [];
+  const ekle = v => { const s = (v || '').replace(/\s+/g, ' ').trim(); if (s && !secili_beden.includes(s)) secili_beden.push(s); };
+  document.querySelectorAll(
+    '#inline-twister-expanded-dimension-text-size_name, ' +
+    '#inline-twister-expanded-dimension-text-waist_size, ' +
+    '#inline-twister-expanded-dimension-text-inseam_length, ' +
+    '#variation_size_name .selection, ' +
+    '#variation_waist_size .selection, ' +
+    '#variation_inseam_length .selection'
+  ).forEach(e => ekle(e.textContent));
+  const sel = q('#native_dropdown_selected_size_name');
+  if (sel && sel.selectedIndex >= 0) {
+    const o = sel.options[sel.selectedIndex];
+    if (o && o.value && !o.value.startsWith('-1')) ekle(o.textContent);
+  }
   return {
     baslik: t('#productTitle'),
     marka: t('#bylineInfo'),
@@ -256,6 +294,9 @@ URUN_JS = r"""
         || t('#corePrice_feature_div .a-text-price .a-offscreen'),
     stok: t('#availability'),
     sepet: !!q('#add-to-cart-button'),
+    sayfa_asin: ((asinInput && asinInput.value) || (canon && canon[1]) || '').trim(),
+    secili_beden,
+    twister_var: !!q('#twister, #twister_feature_div, #inline-twister-row-size_name, #variation_size_name, #native_dropdown_selected_size_name'),
   };
 }
 """
@@ -293,7 +334,34 @@ def urun_sayfasi(tr, asin: str) -> dict | None:
         stokta = bool(b["sepet"]) and fiyat is not None
     return {"baslik": b["baslik"], "marka": b["marka"], "fiyat": fiyat,
             "liste": parse_price(b["liste"]), "stokta": stokta,
+            "sayfa_asin": b.get("sayfa_asin", ""),
+            "secili_beden": b.get("secili_beden") or [],
+            "twister_var": bool(b.get("twister_var")),
             "html": tr.page.content()}
+
+
+def beden_dogrula(asin: str, b: dict, kural: dict) -> tuple[bool, str]:
+    """Açılan ürün sayfasında gerçekten istenen bedenin seçili/yüklü olduğunu doğrular.
+    Amazon stokta olmayan çocuk ASIN'i başka bedene yönlendirebildiği için şarttır."""
+    sayfa_asin = (b.get("sayfa_asin") or "").strip()
+    secili = [x for x in (b.get("secili_beden") or []) if x]
+    if secili:
+        if varyant_uyar(secili, kural):
+            return True, ""
+        return False, f"seçili beden uymuyor ({' / '.join(secili)})"
+    varyantlar = varyantlari_cikar(b.get("html", ""))
+    aktif_asin = sayfa_asin or asin
+    if varyantlar:
+        if aktif_asin in varyantlar and varyant_uyar(varyantlar[aktif_asin], kural):
+            return True, ""
+        return False, f"yüklü varyant uymuyor ({aktif_asin})"
+    if b.get("twister_var"):
+        return False, "beden seçili değil"
+    if sayfa_asin and sayfa_asin != asin:
+        return False, f"başka ASIN'e yönlendi ({sayfa_asin})"
+    if basliktan_beden(b.get("baslik") or "", kural):
+        return True, ""
+    return False, "sayfada beden doğrulanamadı"
 
 
 def _ara(tr, takip: dict, sorgu: str, sayfa: int, marka_filtre: bool) -> list[dict]:
@@ -389,7 +457,8 @@ def yakin_zamanda_tarandi(con, asin, gun) -> bool:
 # ---------------------------------------------------------------- takip türleri
 
 def filtreyi_uygula(con, takip) -> None:
-    """config'deki başlık filtreleri değişince artık uymayan kayıtları pasifleştirir."""
+    """config'deki başlık filtreleri değişince artık uymayan kayıtları pasifleştirir
+    ve kuyruktaki uyumsuz adayları temizler."""
     satirlar = con.execute("SELECT asin, baslik FROM urunler WHERE takip_id=? AND aktif=1",
                            (takip["id"],)).fetchall()
     dis = [s["asin"] for s in satirlar if not baslik_uygun(s["baslik"] or "", takip)]
@@ -397,6 +466,13 @@ def filtreyi_uygula(con, takip) -> None:
         con.executemany("UPDATE urunler SET aktif=0 WHERE asin=?", [(a,) for a in dis])
         con.commit()
         log(f"  filtreye artık uymayan {len(dis)} kayıt takipten çıkarıldı")
+    adaylar = con.execute("SELECT asin, baslik FROM adaylar WHERE takip_id=?",
+                          (takip["id"],)).fetchall()
+    dis_aday = [a["asin"] for a in adaylar if not baslik_uygun(a["baslik"] or "", takip)]
+    if dis_aday:
+        con.executemany("DELETE FROM adaylar WHERE asin=?", [(a,) for a in dis_aday])
+        con.commit()
+        log(f"  filtreye artık uymayan {len(dis_aday)} aday kuyruktan silindi")
 
 def guvenli(fn, *a, **k):
     """Tek ürün hatası tüm çalıştırmayı durdurmasın."""
@@ -452,8 +528,18 @@ def _kesfet(tr, con, takip, ayarlar, olaylar, asin, kural, gun) -> None:
         cb = b if cocuk == asin else urun_sayfasi(tr, cocuk)
         if not cb:
             continue
+        if not marka_uygun(cb["marka"], takip) or not baslik_uygun(cb["baslik"], takip):
+            continue
+        beden_ok, neden = beden_dogrula(cocuk, cb, kural)
+        fiyat, stokta = cb["fiyat"], cb["stokta"]
+        if not beden_ok:
+            if cb.get("sayfa_asin") == cocuk:
+                log(f"     {cocuk} atlandı ({neden})")
+                continue
+            log(f"     {cocuk} sayfada doğrulanamadı ({neden}), stok yok sayıldı")
+            fiyat, stokta = None, False
         kaydet(con, takip, ayarlar, olaylar, asin=cocuk, parent=parent, baslik=cb["baslik"],
-               beden=etiket, fiyat=cb["fiyat"], liste=cb["liste"], stokta=cb["stokta"],
+               beden=etiket, fiyat=fiyat, liste=cb["liste"], stokta=stokta,
                yeni_beden=onceden)
 
 

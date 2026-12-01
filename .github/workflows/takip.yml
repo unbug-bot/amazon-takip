@@ -15,7 +15,7 @@ on:
       grup:
         description: 'Hangi takipler çalışsın'
         type: choice
-        options: [hepsi, saat, parfum, pantolon, gomlek]
+        options: [hepsi, saat, parfum, pantolon]
         default: hepsi
 
 permissions:
