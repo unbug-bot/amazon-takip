@@ -1,0 +1,613 @@
+{
+  "cookies": [
+    {
+      "name": "session-id",
+      "value": "702-0111198-4255210",
+      "domain": ".amazon.com.tr",
+      "path": "/",
+      "expires": 1825969466.558922,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "ubid-acbtr",
+      "value": "525-3014678-4410915",
+      "domain": ".amazon.com.tr",
+      "path": "/",
+      "expires": 1825969466.559071,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "session-id-time",
+      "value": "2082787201l",
+      "domain": ".amazon.com.tr",
+      "path": "/",
+      "expires": 1825969466.559121,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "i18n-prefs",
+      "value": "TRY",
+      "domain": ".amazon.com.tr",
+      "path": "/",
+      "expires": 1825969466.559151,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "lc-acbtr",
+      "value": "tr_TR",
+      "domain": ".amazon.com.tr",
+      "path": "/",
+      "expires": 1825969466.55918,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "ad-id",
+      "value": "A4KQCXLu_UGpuWAS8Amlwsc",
+      "domain": ".amazon-adsystem.com",
+      "path": "/",
+      "expires": 1814424795.963971,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "ad-privacy",
+      "value": "0",
+      "domain": ".amazon-adsystem.com",
+      "path": "/",
+      "expires": 1831618395.964051,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "session-token",
+      "value": "\"zXaHxsC9r6oeeiXdhA490m122gEzmsdQRMWGzCHJu161npMfxwnJGWm22gWtLl5jzPVJqDWo3wB29FRgEvu1euho+y7LxJ3KMuwINJDIDANW+Hn6dI/f5M4mumVKlsWFvap/quUo9zkRU9zVreVso6G5RgCe6fcdJq4dbfJbN+XKvCxy3N0BfQPEOR7/Op9TUZR6HV6XThuTPaHGLA0YtYgD7mJ153jMQwssqksYrSc=\"",
+      "domain": ".amazon.com.tr",
+      "path": "/",
+      "expires": 1828594176.132419,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "cmc",
+      "value": "STomwZy1Kik1z1QcJ7lTChWwmrsNeJbvXQ/872D7p9FztoNG3WmLxt4Jdw==",
+      "domain": ".amazon.com.tr",
+      "path": "/",
+      "expires": 1797058666.045074,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "csm-hit",
+      "value": "tb:s-2W5K5WMQX2BYYAR0BMFP|1797058394194&t:1797058395333&adb:adblk_no",
+      "domain": "www.amazon.com.tr",
+      "path": "/",
+      "expires": 1827298395,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "rxc",
+      "value": "AFrvBc+7Kyh7k+gzRos",
+      "domain": "www.amazon.com.tr",
+      "path": "/",
+      "expires": 1797144796.699676,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://www.amazon.com.tr",
+      "localStorage": [
+        {
+          "name": "csa-ctoken-NEVHT9HNCQZR73A9RMA3",
+          "value": "1797060663750"
+        },
+        {
+          "name": "csa-ctoken-AARX0ARD6FTRNSK3ATRV",
+          "value": "1797059819339"
+        },
+        {
+          "name": "csa-ctoken-MS4Z12CEPQFHNK7TQPZC",
+          "value": "1797058705810"
+        },
+        {
+          "name": "csa-ctoken-4W47KJDF1HQ2E69N2ASY",
+          "value": "1797060303360"
+        },
+        {
+          "name": "csa-ctoken-2JCH9SC0JH5SZGED2V65",
+          "value": "1797061439626"
+        },
+        {
+          "name": "csa-ctoken-S8R560ZQGA4CZ2NW16FG",
+          "value": "1797059336577"
+        },
+        {
+          "name": "csa-ctoken-JFG72XMZZ8R34H37J9TJ",
+          "value": "1797060897885"
+        },
+        {
+          "name": "csa-ctoken-GWY32QXBQPNFSB9QW0AY",
+          "value": "1797060773957"
+        },
+        {
+          "name": "csa-ctoken-6PPFFY78B6ZXSB29YWSV",
+          "value": "1797059729331"
+        },
+        {
+          "name": "csa-ctoken-T9VQQ4Q08VGR18J06ND1",
+          "value": "1797058443089"
+        },
+        {
+          "name": "csa-ctoken-637G9W8RDJB0A60KG7JH",
+          "value": "1797059242584"
+        },
+        {
+          "name": "csa-ctoken-J2MWYRZEX0BE8WD6TMTM",
+          "value": "1797059992303"
+        },
+        {
+          "name": "csa-ctoken-D94RCHA6Z3KXRC1QQSNS",
+          "value": "1797061817441"
+        },
+        {
+          "name": "csa-ctoken-PEDJZE38C91JZ3DG1H0T",
+          "value": "1797060483628"
+        },
+        {
+          "name": "csa-ctoken-AX24XNGXZGRV90E51HDW",
+          "value": "1797060860442"
+        },
+        {
+          "name": "csa-ctoken-AJHXGWMAVC8JD0JEMXWH",
+          "value": "1797060731987"
+        },
+        {
+          "name": "csa-ctoken-PC42VKRXR4AXVK8MNCKG",
+          "value": "1797059130271"
+        },
+        {
+          "name": "csa-ctoken-0CPFVS7KQCWN9VK6KET6",
+          "value": "1797060030689"
+        },
+        {
+          "name": "csa-ctoken-JB5JY8DBB2BAP5YD1XNE",
+          "value": "1797061058256"
+        },
+        {
+          "name": "a-font-class",
+          "value": "a-ember-modern a-ember a-ember-1-0-0 a-ember-modern-display a-ember-modern-display-1-0-1 a-ember-modern-text a-ember-modern-text-1-0-1"
+        },
+        {
+          "name": "csa-ctoken-0DN3JSNFWTB20MJZ4KMR",
+          "value": "1797060556592"
+        },
+        {
+          "name": "csa-ctoken-61HWKMPJX6V4N1KQ9BJ8",
+          "value": "1797060054735"
+        },
+        {
+          "name": "csa-ctoken-VQ48S3KTMYGGJDYDKVMD",
+          "value": "1797060152893"
+        },
+        {
+          "name": "csa-ctoken-1DEKP53078P75QSDME5Z",
+          "value": "1797059040201"
+        },
+        {
+          "name": "csa-ctoken-N0E9PHWRKR8217V5WVQR",
+          "value": "1797060827207"
+        },
+        {
+          "name": "csa-ctoken-P9VRSCSX96CVJ55TY7J4",
+          "value": "1797058554778"
+        },
+        {
+          "name": "csa-ctoken-68YQM7W5MCD934E1XFEH",
+          "value": "1797060530849"
+        },
+        {
+          "name": "csa-ctoken-WQ7561BE8QN2PXXYVPHM",
+          "value": "1797060929050"
+        },
+        {
+          "name": "csa-ctoken-VZMQSWT9AAXV3CDPKGMK",
+          "value": "1797060954273"
+        },
+        {
+          "name": "csa-ctoken-VSX1731WBW3TXDAZNYPC",
+          "value": "1797058966110"
+        },
+        {
+          "name": "csa-ctoken-VJV7Y6PTXB00BC6CQDPE",
+          "value": "1797061162386"
+        },
+        {
+          "name": "csa-ctoken-GXX6N5EJ2J9PG5T8FY2T",
+          "value": "1797061573605"
+        },
+        {
+          "name": "csa-ctoken-GW15KJT4RYEXGYV23H2X",
+          "value": "1797059282623"
+        },
+        {
+          "name": "csa-ctoken-6EZWEGE99MSH8B2235MP",
+          "value": "1797058746560"
+        },
+        {
+          "name": "csa-ctoken-98JETDZ8323PZFH7PMNA",
+          "value": "1797059544507"
+        },
+        {
+          "name": "csa-ctoken-W3BD4DYCCQFDZH4A16JS",
+          "value": "1797060088509"
+        },
+        {
+          "name": "sp-cc-pcl",
+          "value": "eyJwcmluY2lwYWwiOiI3MDItMDExMTE5OC00MjU1MjEwfDAiLCJwcm9tcHRzIjpbMTc5NDQ3Njc4MzUxMCwxNzk0NDc2NzQ4MDQxLDE3OTQ0NzY3MDY5OTBdLCJkZWZlciI6MTc5NzE0MTI0MzM3OH0="
+        },
+        {
+          "name": "csa-ctoken-KAZYKHPZ9PXK08P43M5Q",
+          "value": "1797059519463"
+        },
+        {
+          "name": "csa-ctoken-CXXE124KDAF0CSYTSBNN",
+          "value": "1797059462396"
+        },
+        {
+          "name": "csa-ctoken-PT3RR3HYNG05807RESRW",
+          "value": "1797059007346"
+        },
+        {
+          "name": "csa-ctoken-TS91X7TFGRYF10GYBW5Z",
+          "value": "1797060995555"
+        },
+        {
+          "name": "csa-ctoken-Z4Z8VSCHA39H7RFRQJJQ",
+          "value": "1797058854998"
+        },
+        {
+          "name": "csm:adb",
+          "value": "adblk_no"
+        },
+        {
+          "name": "csa-ctoken-ETWCQGQKN62W0X6TDFKF",
+          "value": "1797061284033"
+        },
+        {
+          "name": "csa-ctoken-2W5K5WMQX2BYYAR0BMFP",
+          "value": "1797061995340"
+        },
+        {
+          "name": "csa-ctoken-FYCVVDJKN7AT1V0KK7CM",
+          "value": "1797058909701"
+        },
+        {
+          "name": "rx",
+          "value": "AFrvBc+c5lF28dNInNNvsfUhH/X+HGj832PnOLAsmQs/b7EboFVhm+QYArKlgUjpVkgeI1Gm9CTACu6G/4jDqFcNKWMZLG5REanvFT75QlTp5qQpiV8eVqErTWEaiLi4/8XbVFnkV+xANXrVMHI99AwNLnJBlRjD8YROrMCGFB34cP46wvKEy2j/UBxLxFnk9Fy9bL+sb5KXTARZrNWGaIWjhq7XqI2Xw6EZBfrvPOnIWBupVVeUn0QVyQs/alKxAvsNJS493XfA6COASmU1SNNpC3SzzCSLkCQyI2RBlD8qwiDmj31ubPzYFH5tqVURPjyK8PshY7Tkn3JWZFAIJxcCGRSb1NBigvZZhORWEQiIsab252299l66WXAHt1q5pkrEbrQXq4ks7cy2rPPQrJ0S4q808Yq5Yf/ZAzzr4nZZ9+uBXGQVWoB0QrJNzChCiTujmDyaCQ"
+        },
+        {
+          "name": "csa-ctoken-YR0RVNY9YDE6A8FP39YA",
+          "value": "1797059782174"
+        },
+        {
+          "name": "csa-ctoken-Y6BET8SB7X8XKB4GT9AF",
+          "value": "1797059081116"
+        },
+        {
+          "name": "csa-ctoken-Z176T6B0YYCMKEG5NSYR",
+          "value": "1797060188732"
+        },
+        {
+          "name": "csa-ctoken-RC6TR0JGSKJHNT7F2JBW",
+          "value": "1797060242302"
+        },
+        {
+          "name": "csa-ctoken-A4A2H9P6C3ZJMR70XS6T",
+          "value": "1797059489368"
+        },
+        {
+          "name": "csa-ctoken-8WECYMT27QVYF4NT2NZ7",
+          "value": "1797061124349"
+        },
+        {
+          "name": "csa-ctoken-PZSK29X04YD3S8V7ZRXD",
+          "value": "1797061635344"
+        },
+        {
+          "name": "csa-ctoken-FNFTRHQP38D4FW562XR4",
+          "value": "1797058584369"
+        },
+        {
+          "name": "csa-ctoken-STYMEGWSZX5VX99TPJCG",
+          "value": "1797059850022"
+        },
+        {
+          "name": "csa-ctoken-0RHG5090XDXMGPAYS2J1",
+          "value": "1797059700726"
+        },
+        {
+          "name": "csa-ctoken-GSWABBV8QSTK6N7NEEPA",
+          "value": "1797060366392"
+        },
+        {
+          "name": "csa-ctoken-PYP7NKQ7SJQR67D2GMG7",
+          "value": "1797059172309"
+        },
+        {
+          "name": "csa-ctoken-1SN7ERYH0R7ZEQ9WWVPF",
+          "value": "1797058678331"
+        },
+        {
+          "name": "csa-ctoken-6GX0S25B63NJQNW9R5BC",
+          "value": "1797061897832"
+        },
+        {
+          "name": "csa-ctoken-NEVHKHNABVS9GEAC1BH5",
+          "value": "1797059576528"
+        },
+        {
+          "name": "csa-ctoken-Y0WBD80ZAB5XX4TAJ2PX",
+          "value": "1797058883188"
+        },
+        {
+          "name": "csa-ctoken-B00DAPPTMTYR89DAP45R",
+          "value": "1797059959135"
+        },
+        {
+          "name": "csa-ctoken-G0N4987R97Y2ACW2RHXV",
+          "value": "1797061527530"
+        },
+        {
+          "name": "csa-ctoken-8BYMH0T5Y3X5XHXEC8WB",
+          "value": "1797061259023"
+        },
+        {
+          "name": "csa-ctoken-4JJTZ053N0VDMRZBZ2GW",
+          "value": "1797060428518"
+        },
+        {
+          "name": "csa-ctoken-KW8PMDTZJF4H5K4TXSJN",
+          "value": "1797058515881"
+        },
+        {
+          "name": "csa-ctoken-5WHZBPTDHGCDWPA9S5YT",
+          "value": "1797061222536"
+        },
+        {
+          "name": "csa-ctoken-T7ZXYA26A69FZ17BJM99",
+          "value": "1797059753990"
+        },
+        {
+          "name": "csa-ctoken-FWQXR9GARGB5BS1T098J",
+          "value": "1797060210772"
+        },
+        {
+          "name": "csa-ctoken-QZPBE8RV1X1YF8AFEKJH",
+          "value": "1797060396493"
+        },
+        {
+          "name": "csa-ctoken-2D1208R4Z5JZ6E4CYN96",
+          "value": "1797061031206"
+        },
+        {
+          "name": "csa-ctoken-WGXVNAGABMEZFCJRF2KS",
+          "value": "1797061660392"
+        },
+        {
+          "name": "csa-ctoken-BACXPSXVFZSJ9NQJ5B4X",
+          "value": "1797058616834"
+        },
+        {
+          "name": "csa-ctoken-SJXT3P18FSJCK13GAE1H",
+          "value": "1797061100219"
+        },
+        {
+          "name": "csa-ctoken-0YEE63KN2778KHYXEH3K",
+          "value": "1797061776391"
+        },
+        {
+          "name": "csa-ctoken-1C01G3B1XZWYKHSXK4V7",
+          "value": "1797061713485"
+        },
+        {
+          "name": "csa-ctoken-EKC9901RZNQC7NVZ1Q23",
+          "value": "1797061874310"
+        },
+        {
+          "name": "csm-hit",
+          "value": "tb:s-2W5K5WMQX2BYYAR0BMFP|1797058394194&t:1797058395333&adb:adblk_no"
+        },
+        {
+          "name": "csa-ctoken-R1HDKF24CHKPYA3K79BQ",
+          "value": "1797059213493"
+        },
+        {
+          "name": "rx-pnt",
+          "value": "1797058393|111"
+        },
+        {
+          "name": "csa-ctoken-M5G548EVWD7225A8PYG3",
+          "value": "1797061599492"
+        },
+        {
+          "name": "amznfbgid",
+          "value": "X73-2239753-0078721:1794433470"
+        },
+        {
+          "name": "csa-ctoken-7XGRY75V2JN76KTF8T4M",
+          "value": "1797061688709"
+        },
+        {
+          "name": "vse_brila_cc_status",
+          "value": "disabled"
+        },
+        {
+          "name": "csa-ctoken-088BBTV82285REA6W594",
+          "value": "1797058940896"
+        },
+        {
+          "name": "csa-ctoken-HB8JF572VFVSDKMBQVKS",
+          "value": "1797059308204"
+        },
+        {
+          "name": "csa-ctoken-4QKKSFSMYATTBPA65ND9",
+          "value": "1797061340945"
+        },
+        {
+          "name": "csa-ctoken-WK5A31VQATSAF77DJ476",
+          "value": "1797059105835"
+        },
+        {
+          "name": "csa-ctoken-3JRZ6RJTKVFCE5K5HT4H",
+          "value": "1797061381231"
+        },
+        {
+          "name": "csa-ctoken-XQZZMC6G2F4ATQC8M0XW",
+          "value": "1797061312915"
+        },
+        {
+          "name": "csa-ctoken-407HXA9JGWRJZJ0NKXQB",
+          "value": "1797059427638"
+        },
+        {
+          "name": "csa-ctoken-3J4BNCJF6ZC66X4A28H7",
+          "value": "1797059673245"
+        },
+        {
+          "name": "csa-ctoken-S9ZK2XPX2K0PX8X89K26",
+          "value": "1797060507393"
+        },
+        {
+          "name": "csa-ctoken-H3CG3WHT9NE7CE0SE104",
+          "value": "1797058781316"
+        },
+        {
+          "name": "csa-ctoken-ESREW2PFE8SYBMCD843H",
+          "value": "1797058479137"
+        },
+        {
+          "name": "csm-bf",
+          "value": "[\"2W5K5WMQX2BYYAR0BMFP\",\"7G3SCMPMH8QQ95A0HYRB\",\"6GX0S25B63NJQNW9R5BC\",\"EKC9901RZNQC7NVZ1Q23\",\"D94RCHA6Z3KXRC1QQSNS\",\"0YEE63KN2778KHYXEH3K\",\"1C01G3B1XZWYKHSXK4V7\",\"7XGRY75V2JN76KTF8T4M\",\"WGXVNAGABMEZFCJRF2KS\",\"PZSK29X04YD3S8V7ZRXD\",\"M5G548EVWD7225A8PYG3\",\"GXX6N5EJ2J9PG5T8FY2T\",\"5PHVVQ1T3Q8FP9JNXJVJ\",\"G0N4987R97Y2ACW2RHXV\",\"VKK67K0GA0RP0GFTRVKC\",\"FH2X9BJBSZKCKYSEHEE5\",\"2JCH9SC0JH5SZGED2V65\",\"AKQRZTZ3716WQ8F5RKPM\",\"3JRZ6RJTKVFCE5K5HT4H\",\"4QKKSFSMYATTBPA65ND9\"]"
+        },
+        {
+          "name": "csa-ctoken-GRHJEWNPNGZ03Y6RMF37",
+          "value": "1797059889482"
+        },
+        {
+          "name": "csa-ctoken-FH2X9BJBSZKCKYSEHEE5",
+          "value": "1797061464407"
+        },
+        {
+          "name": "SWAX:PATC_META_KEY",
+          "value": "{\"key\":\"_PATC_CONFIG\",\"expiry\":1797058551630}"
+        },
+        {
+          "name": "csa-ctoken-H73PY9JBX988XCNATR0K",
+          "value": "1797058821709"
+        },
+        {
+          "name": "csa-ctoken-AKQRZTZ3716WQ8F5RKPM",
+          "value": "1797061411077"
+        },
+        {
+          "name": "csa-ctoken-Y07607PXHJX4B9A7KJNN",
+          "value": "1797059639001"
+        },
+        {
+          "name": "csa-ctoken-VDDS71S10YMNZJ4BNSY9",
+          "value": "1797061189615"
+        },
+        {
+          "name": "csa-tabbed-browsing",
+          "value": "{\"lastActive\":{\"visible\":false,\"pid\":\"2jqbni-qbxqzt-tsczqq-gio6vz\",\"tid\":\"urccgs-nzrcje-odn4t0-tuj6m1\",\"ent\":{\"rid\":\"2W5K5WMQX2BYYAR0BMFP\",\"ety\":\"Detail\",\"esty\":\"Glance\"}},\"lastInteraction\":{\"id\":\"yskqqh-7288zw-u9i5vh-be13x1\",\"used\":true},\"time\":1797058395341,\"initialized\":true}"
+        },
+        {
+          "name": "csa-ctoken-7G3SCMPMH8QQ95A0HYRB",
+          "value": "1797061965423"
+        },
+        {
+          "name": "csa-ctoken-3CH25ZA10HEDKN9CNQ4J",
+          "value": "1797058641804"
+        },
+        {
+          "name": "csa-ctoken-KM9RJ3ZZPT27G5RY4221",
+          "value": "1797060800599"
+        },
+        {
+          "name": "csa-ctoken-0BQXXRF59KG90VQW5BDX",
+          "value": "1797060592602"
+        },
+        {
+          "name": "_PATC_CONFIG",
+          "value": "{\"patcConfig\":{\"rules\":[{\"id\":\"checkout_byg_desktop_optimistic_qs_t1\",\"conditions\":{\"operator\":\"AND\",\"criteria\":[{\"field\":\"clientName\",\"equals\":\"Personalization_QuantityStepper\"},{\"field\":\"pageType\",\"equals\":\"CheckoutBeforeYouGo\"}]},\"experimentFlags\":[\"isSnappy\"]},{\"id\":\"buy_again_cart_limit_notification_desktop_t1\",\"conditions\":{\"operator\":\"AND\",\"criteria\":[{\"field\":\"clientName\",\"equals\":\"Personalization_BuyAgain\"},{\"field\":\"pageType\",\"equals\":\"BuyAgainPage\"}]},\"experimentFlags\":[\"isEnabledForImportantMessage\"]},{\"id\":\"search_cart_limit_notification_desktop_t1\",\"conditions\":{\"operator\":\"AND\",\"criteria\":[{\"field\":\"clientName\",\"equals\":\"EUIC_AddToCart_Search\"},{\"field\":\"pageType\",\"equals\":\"Search\"}]},\"experimentFlags\":[\"isEnabledForImportantMessage\"]},{\"id\":\"search_desktop_ewc_qs_state_sync\",\"conditions\":{\"operator\":\"AND\",\"criteria\":[{\"field\":\"clientName\",\"equals\":\"EUIC_AddToCart_Search\"},{\"field\":\"pageType\",\"equals\":\"Search\"}]},\"experimentFlags\":[\"isEwcQsStateSyncEnabled\"]},{\"id\":\"sw_desktop_optimistic_qs_t1\",\"conditions\":{\"operator\":\"AND\",\"criteria\":[{\"field\":\"clientName\",\"equals\":\"Cart_SmartWagon_Recommendations\"},{\"field\":\"pageType\",\"equals\":\"ShoppingCartAdd\"}]},\"experimentFlags\":[\"isSnappy\"]},{\"id\":\"typ_desktop_optimistic_qs_t2\",\"conditions\":{\"operator\":\"AND\",\"criteria\":[{\"field\":\"clientName\",\"equals\":\"CheckoutThankYou\"},{\"field\":\"pageType\",\"equals\":\"CheckoutThankYou\"}]},\"experimentFlags\":[\"isEnabledForImportantMessage\",\"isSnappy\"]},{\"id\":\"search_optimistic_qs_enable_animation_desktop\",\"conditions\":{\"operator\":\"AND\",\"criteria\":[{\"field\":\"clientName\",\"equals\":\"EUIC_AddToCart_Search\"},{\"field\":\"pageType\",\"equals\":\"Search\"}]},\"experimentFlags\":[\"isSnappy\",\"isSearchPageSnappyAnimatedDesktop\"]},{\"id\":\"psx_complete_the_set_dp_optimistic_qs_desktop\",\"conditions\":{\"operator\":\"AND\",\"criteria\":[{\"field\":\"clientName\",\"equals\":\"PSX_CompleteTheSet_DetailPage\"},{\"field\":\"pageType\",\"equals\":\"Detail\"}]},\"experimentFlags\":[\"isSnappy\"]},{\"id\":\"hnb_cards_experiment_optimistic_qs_desktop\",\"conditions\":{\"operator\":\"AND\",\"criteria\":[{\"field\":\"clientName\",\"equals\":\"HnB_CardsExperiment\"},{\"field\":\"pageType\",\"equals\":\"Detail\"}]},\"experimentFlags\":[\"isSnappy\"]},{\"id\":\"SEARCH_EUSTORES_PUIS_ATD_STEPPER_V2_MEASUREMENT_1364540__T1_DESKTOP\",\"conditions\":{\"operator\":\"AND\",\"criteria\":[{\"field\":\"clientName\",\"equals\":\"EUIC_AddToCart_Search\"},{\"field\":\"pageType\",\"equals\":\"Search\"}]},\"experimentFlags\":[\"SEARCH_EUSTORES_PUIS_ATD_STEPPER_V2_MEASUREMENT_1364540__T1\"]},{\"id\":\"PAX_FIX_DUPLICATE_BIND_IN_SWAX_1509423__C\",\"conditions\":{\"operator\":\"AND\",\"criteria\":[{\"field\":\"clientName\",\"equals\":\"SiteWideActionExecutor\"}]},\"experimentFlags\":[\"PAX_FIX_DUPLICATE_BIND_IN_SWAX_1509423__C\"]}]}}"
+        },
+        {
+          "name": "csa-ctoken-T1A747MVVWM5HNW9AGAW",
+          "value": "1797059376730"
+        },
+        {
+          "name": "csa-ctoken-VKK67K0GA0RP0GFTRVKC",
+          "value": "1797061501223"
+        },
+        {
+          "name": "csa-ctoken-PB6X07HMRM388KSSASV7",
+          "value": "1797060622731"
+        },
+        {
+          "name": "csa-ctoken-E289QS88Y70FHYN28S5W",
+          "value": "1797059609663"
+        },
+        {
+          "name": "csa-ctoken-5PHVVQ1T3Q8FP9JNXJVJ",
+          "value": "1797061551137"
+        },
+        {
+          "name": "csa-ctoken-27Q4YM6EVZ3YC7Z6VVKR",
+          "value": "1797060113453"
+        },
+        {
+          "name": "csa-ctoken-Z7JKRMYAHAYWX78RE68R",
+          "value": "1797060455289"
+        },
+        {
+          "name": "csa-ctoken-ACCY654SW9TFSY60PW3S",
+          "value": "1797060341131"
+        },
+        {
+          "name": "csa-ctoken-4KBDW46811NQVMDDD7B7",
+          "value": "1797059399067"
+        },
+        {
+          "name": "csa-ctoken-SX7RD9RPXHRTC87N0QFV",
+          "value": "1797060703900"
+        },
+        {
+          "name": "csa-ctoken-MSQZFD4HC0TM8VF5T49P",
+          "value": "1797060274860"
+        },
+        {
+          "name": "csa-ctoken-V430HCY4213GSBW8FYZC",
+          "value": "1797059920656"
+        }
+      ]
+    }
+  ]
+}
